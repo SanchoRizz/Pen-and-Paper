@@ -1,0 +1,102 @@
+/* ============================================================================
+   AETHERIA KODEX — Design-Tokens, Glas-Effekte & Beschwörungs-Animationen
+   ============================================================================ */
+
+:root {
+  color-scheme: dark;
+}
+
+body {
+  background-color: #070913;
+  color: #e2e8f0;
+  font-family: 'Inter', sans-serif;
+  overflow-x: hidden;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: #070913; }
+::-webkit-scrollbar-thumb { background: #1f2747; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #38bdf8; }
+
+/* Hintergrund-Partikel */
+#energy-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Glas- & Obsidian-Karten */
+.glass-panel {
+  background: rgba(13, 17, 34, 0.78);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.obsidian-card {
+  background: linear-gradient(160deg, rgba(21, 27, 51, 0.88) 0%, rgba(10, 13, 26, 0.95) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.obsidian-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(56, 189, 248, 0.45);
+  box-shadow: 0 12px 30px -12px rgba(56, 189, 248, 0.25);
+}
+
+/* Magiekreis & Beschwörungs-Keyframes */
+@keyframes spinSlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+@keyframes spinReverse { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
+@keyframes pulseCore { 0%, 100% { opacity: 0.55; transform: scale(0.95); } 50% { opacity: 1; transform: scale(1.06); } }
+@keyframes chargeShake {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  25% { transform: translate(-2px, 1px) scale(0.96); }
+  50% { transform: translate(2px, -2px) scale(0.93); }
+  75% { transform: translate(-2px, -1px) scale(0.95); }
+}
+@keyframes burstFlash {
+  0% { opacity: 0; transform: scale(0.45); }
+  35% { opacity: 0.95; transform: scale(1.22); }
+  100% { opacity: 0; transform: scale(1.85); }
+}
+@keyframes cardReveal {
+  0% { opacity: 0; transform: scale(0.78) translateY(16px); filter: brightness(2.1); }
+  60% { opacity: 1; transform: scale(1.03) translateY(-2px); filter: brightness(1.12); }
+  100% { opacity: 1; transform: scale(1) translateY(0); filter: brightness(1); }
+}
+@keyframes legendaryRing {
+  0% { transform: scale(0.88); opacity: 0.9; }
+  100% { transform: scale(1.52); opacity: 0; }
+}
+@keyframes modalIn {
+  from { opacity: 0; transform: translateY(12px) scale(0.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes toastIn {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.ring-outer { transform-origin: 150px 150px; animation: spinSlow 28s linear infinite; }
+.ring-mid { transform-origin: 150px 150px; animation: spinReverse 18s linear infinite; }
+.ring-inner { transform-origin: 150px 150px; animation: spinSlow 11s linear infinite; }
+.core-pulse { transform-origin: 150px 150px; animation: pulseCore 2.8s ease-in-out infinite; }
+
+.summon-charging .ring-outer { animation: spinSlow 0.95s linear infinite !important; }
+.summon-charging .ring-mid { animation: spinReverse 0.7s linear infinite !important; }
+.summon-charging .ring-inner { animation: spinSlow 0.45s linear infinite !important; }
+.summon-charging { animation: chargeShake 0.3s ease-in-out infinite; }
+
+.burst-active { animation: burstFlash 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+.reveal-animate { animation: cardReveal 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+.legendary-glow {
+  box-shadow: 0 0 24px rgba(251, 191, 36, 0.45), 0 0 56px rgba(251, 191, 36, 0.22), inset 0 0 22px rgba(251, 191, 36, 0.16);
+}
+.legendary-ring-pulse { animation: legendaryRing 1.8s ease-out infinite; }
+.modal-animate { animation: modalIn 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+.toast-animate { animation: toastIn 0.22s ease-out forwards; }
